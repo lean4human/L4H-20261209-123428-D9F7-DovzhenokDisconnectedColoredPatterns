@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-123428-D9F7-DovzhenokDisconnectedColoredPatterns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal C$ be any nonempty palette and let $(F,\\phi)$ be any totally $\\mathcal C$-colored finite simple undirected graph. Suppose $|V(F)|\\ge 3$, $F$ is disconnected, and $|E(F)|\\ge 2$. For a totally $\\mathcal C$-colored finite simple undirected host $(G,\\chi)$, let $d_{G,\\chi}(v;F,\\phi)$ count the subgraphs of $G$ that contain $v$ and, with the inherited coloring, are color-isomorphic to $(F,\\phi)$. Call the host $(F,\\phi)$-irregular if these counts are pairwise distinct over its vertices.\n\nMust there exist infinitely many such $(F,\\phi)$-irregular hosts, pairwise non-isomorphic as totally colored graphs?",
+          "title": "Totally colored irregular hosts for disconnected patterns (Dovzhenok, Problem 1(2))",
+          "value": "This tests whether disconnection together with a minimum edge count suffices for the existence of an infinite irregular family independently of the pattern’s vertex and edge colors."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal C$ 为任意非空调色板，$(F,\\phi)$ 为任意赋有 $\\mathcal C$ 全着色的有限无向简单图。假设 $|V(F)|\\ge 3$，$F$ 不连通且 $|E(F)|\\ge 2$。对赋有 $\\mathcal C$ 全着色的有限无向简单宿主图 $(G,\\chi)$，令 $d_{G,\\chi}(v;F,\\phi)$ 为包含 $v$ 且在继承宿主着色后与 $(F,\\phi)$ 着色同构的子图数。若宿主各顶点的这一计数两两不同，则称其为 $(F,\\phi)$-不规则图。\n\n是否必有无穷多个这样的 $(F,\\phi)$-不规则宿主，作为全着色图两两不同构？",
+          "title": "不连通全着色模式的不规则宿主图（Dovzhenok，问题 1(2)）",
+          "value": "该题检验在任意顶点和边着色下，不连通性与边数下限能否保证存在无穷多个不规则宿主。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tatiana Dovzhenok"
+        ],
+        "locator": "§4, p. 8, Problem 1(2), “F is a disconnected undirected graph with |E(F)| ≥ 2”. The opening sentence of Problem 1 gives the order bound and the infinite-family condition.",
+        "path": "README.md",
+        "prior_credit": "Tatiana Dovzhenok posed the question in Problem 1(2). The TrureTuring archive records a refutation of the universal sufficient condition using a totally colored matching of two edges.",
+        "revision": "69b2274e4e664762ae66599bef51d1f4e33a29d8",
+        "sha256": "029861b11f223a9b445118b698a3d7f4a25e55ee280fa8429d6723cabce8e625"
+      },
+      "state": "preparing",
+      "target_digest": "f7bbe209e0bf0fc7820b1c6799bb856b163440a0b734e6f211c6314567060fbd"
+    }
+  }
 }
