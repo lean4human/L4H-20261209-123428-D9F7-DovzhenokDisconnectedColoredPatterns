@@ -24,6 +24,30 @@
           "value": "该题检验在任意顶点和边着色下，不连通性与边数下限能否保证存在无穷多个不规则宿主。"
         }
       },
+      "review": {
+        "boundary_cases": "The order and edge bounds are inclusive, isolated pattern vertices are allowed, and the definitions include empty and singleton hosts. A two-vertex or larger host with no copies cannot be irregular.",
+        "correspondence": {
+          "conclusion": "For each such colored pattern there must be an infinite family of finite totally colored irregular hosts over the same palette, pairwise distinct up to color isomorphism.",
+          "correspondence": "Relabeling finite vertex sets by their orders preserves adjacency, edge counts, colors and subgraph counts. The degree function is injective precisely when Dovzhenok’s distinct-vertex inequality holds.",
+          "definitions": "Section One defines arbitrary total coloring, inherited colors on possibly non-induced subgraphs, color-preserving isomorphism and pattern degree as the number of actual copies containing a vertex.",
+          "hypotheses": "The palette is nonempty. The pattern is finite, simple, undirected, disconnected and totally colored, with at least three vertices and at least two edges.",
+          "reviewer": "site-review-iWQB6s82Xr5xcKeOdbuVJ-ZlGWhQm2aXnkvVqF1_xN0",
+          "scope": "The target is the proposed sufficient condition in the second item. The characterization, connected undirected case, weakly connected oriented case, and the other variants have their own scopes in the same source.",
+          "source_statement": "Section Four, page eight of Tatiana Dovzhenok’s fixed preprint asks independently in the second item of Problem One whether every eligible disconnected undirected pattern has the infinite family described in the opening sentence."
+        },
+        "dependencies": "The target uses Mathlib simple graphs, connectivity and subgraphs, together with the local definitions of total coloring, color isomorphism and the subgraph count.",
+        "domains": "The palette may be any inhabited type. Patterns and hosts have finite vertex sets, simple undirected edges, and arbitrary colors on vertices and edges.",
+        "evidence": {
+          "audit_sha256": "5704071f938845bfa28c089049cd0a5ec02b512477ca6e951e8e2bc2f87def7b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a106db911aa0cd700cef569e4cc7481edf037a5f5d563c018fbb87c3e9e7820b"
+        },
+        "nonvacuity": "The archived two-edge colored matching meets all three pattern conditions. Infinitely many distinct classes cannot be witnessed by a finite collection of small hosts.",
+        "preparer": "site-publication-eade2ba8a91d5319e936bb19c9b042935d1fa6f5",
+        "reviewer": "site-review-iWQB6s82Xr5xcKeOdbuVJ-ZlGWhQm2aXnkvVqF1_xN0",
+        "source_sha256": "4d7f85bea44795d8f8de035b6428c5c22f6c8c4a74a5d230a64c9a4212b488c2",
+        "target_digest": "f7bbe209e0bf0fc7820b1c6799bb856b163440a0b734e6f211c6314567060fbd"
+      },
       "source": {
         "authors": [
           "Tatiana Dovzhenok"
@@ -34,7 +58,7 @@
         "revision": "eade2ba8a91d5319e936bb19c9b042935d1fa6f5",
         "sha256": "4d7f85bea44795d8f8de035b6428c5c22f6c8c4a74a5d230a64c9a4212b488c2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f7bbe209e0bf0fc7820b1c6799bb856b163440a0b734e6f211c6314567060fbd"
     }
   }

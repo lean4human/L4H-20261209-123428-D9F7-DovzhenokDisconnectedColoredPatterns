@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A palette may have one color or infinitely many colors. A coloring may repeat a color on incident objects.",
+      "clause": "palette-and-domains",
+      "conclusion": "Each admissible colored pattern has a separate obligation to admit an infinite family over its own palette.",
+      "definitions": "Fin of the chosen order represents every finite vertex set by relabeling. SimpleGraph represents a simple undirected graph.",
+      "dependencies": "Mathlib supplies finite vertex labels and simple graphs. The target adds a vertex map and a map on unordered vertex pairs.",
+      "hypotheses": "The palette is inhabited, and the same palette is used for all vertex and edge colors of both pattern and hosts.",
+      "nonvacuity": "Inhabited palettes exist, and the registered two-color matching provides a finite pattern meeting the hypotheses.",
+      "quantifiers": "The palette and the finite totally colored pattern are universally chosen before the existential host family.",
+      "scope_and_credit": "The finite simple undirected convention and the nonempty common palette come from Dovzhenok on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both numerical bounds are inclusive. Isolated pattern vertices are allowed by the disconnectedness condition.",
+      "clause": "pattern-eligibility",
+      "conclusion": "The existence conclusion is required for every pattern meeting all three conditions under any total coloring.",
+      "definitions": "The number of vertices is the Fin index. The edge set consists of unordered edges, with each counted once.",
+      "dependencies": "Mathlib supplies connectivity and the graph edge set. The natural cardinality records the number of edges.",
+      "hypotheses": "The pattern has at least three vertices, is disconnected and has at least two edges. These conditions apply jointly.",
+      "nonvacuity": "A matching of two disjoint edges has four vertices, two edges and two components, so the domain is inhabited.",
+      "quantifiers": "All three eligibility requirements are imposed on each universally quantified pattern before choosing hosts.",
+      "scope_and_credit": "The order bound comes from the opening of Dovzhenok’s problem. Disconnectedness and the edge bound come from item two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A selected vertex can be isolated, and an extra host edge between selected vertices can be omitted.",
+      "clause": "total-colors-and-subgraphs",
+      "conclusion": "The encoded subgraph has exactly its selected edges together with the inherited colors used for comparisons.",
+      "definitions": "A subgraph has its own vertex set and selected host edges. The subtype inclusion pulls back vertex and edge colors.",
+      "dependencies": "The Subgraph type supplies the chosen edges and vertices. The map on unordered pairs applies the vertex inclusion.",
+      "hypotheses": "Each selected edge belongs to the host and has both endpoints in the subgraph. No proper coloring condition is imposed.",
+      "nonvacuity": "The host admits its full subgraph and can admit several different subgraphs on the same selected vertices.",
+      "quantifiers": "For every host and every actual host subgraph, the restricted coloring is defined on each subgraph vertex and edge.",
+      "scope_and_credit": "Dovzhenok defines arbitrary total coloring and permits non-induced subgraphs in the definitions on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For graphs without edges the edge condition is vacuous, and colors on nonedges never affect the predicate.",
+      "clause": "color-isomorphism",
+      "conclusion": "The color isomorphism predicate expresses both vertex and edge color preservation, including for a colored subgraph.",
+      "definitions": "A graph isomorphism preserves adjacency in both directions. The color tests compare images under that same isomorphism.",
+      "dependencies": "Mathlib supplies graph isomorphisms and unordered vertex pairs. A single isomorphism witnesses both color tests.",
+      "hypotheses": "The two graphs have the same color type, and the edge color test is restricted to adjacent vertex pairs.",
+      "nonvacuity": "The identity is a color isomorphism from any colored graph to itself, including an empty graph.",
+      "quantifiers": "There must exist a graph isomorphism preserving the color at every source vertex and on every source edge.",
+      "scope_and_credit": "This is the color-preserving graph isomorphism from Dovzhenok’s page two definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count is zero when no qualifying subgraph contains the selected vertex. Non-induced copies remain eligible.",
+      "clause": "degree-count",
+      "conclusion": "Each qualifying subgraph contributes one to the degree even if many isomorphisms witness its qualification.",
+      "definitions": "The counted subtype consists of subgraphs containing the vertex and color-isomorphic to the pattern with inherited colors.",
+      "dependencies": "The count uses Nat.card on the subgraph subtype. Color isomorphism is a proposition on the selected subgraph.",
+      "hypotheses": "The host is finite, so there are finitely many choices of vertex and edge subsets and the natural cardinality is the count.",
+      "nonvacuity": "Taking an eligible pattern as its own host yields its full subgraph as a counted object at each of its vertices.",
+      "quantifiers": "For every host and every vertex of that host, the counted objects range over genuine host subgraphs.",
+      "scope_and_credit": "The definition on page two counts subgraphs containing a vertex and carries their colors over from the host.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty or a one-vertex host satisfies injectivity vacuously. A larger host with no copies has repeated zero counts.",
+      "clause": "host-irregularity",
+      "conclusion": "Every host in the family is irregular because its pattern-degree function separates its vertices.",
+      "definitions": "Two different vertices must have different natural-number counts of the same fixed colored pattern.",
+      "dependencies": "Lean uses Function.Injective on the degree function. This is equivalent to pairwise inequality for distinct inputs.",
+      "hypotheses": "The counts come from the same host, the same pattern and the inherited-subgraph convention.",
+      "nonvacuity": "The condition imposes comparisons on every host of order at least two, which is necessary in the infinite family question.",
+      "quantifiers": "For each index in the family, injectivity compares all pairs of vertices within the corresponding host.",
+      "scope_and_credit": "The displayed inequality on page two defines irregularity over all distinct vertices of one host.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The family may vary the order. A host cannot be repeated at a different index even with different vertex labels.",
+      "clause": "infinite-distinct-family",
+      "conclusion": "The natural numbers index infinitely many color-isomorphism classes of irregular hosts for every eligible pattern.",
+      "definitions": "A host has an order and a total coloring on the finite vertex set of that order. Hosts are compared by color isomorphism.",
+      "dependencies": "Dependent Fin labels encode host size, and explicit index inequality implements the pairwise condition.",
+      "hypotheses": "Each host is finite, simple and undirected, has the common palette and is irregular for the same fixed pattern.",
+      "nonvacuity": "Any finite list of color-isomorphism types fails the family requirement. The archived counterexample has only three eligible types.",
+      "quantifiers": "The host sequence is chosen after the palette and pattern. Every pair of distinct natural indices is compared.",
+      "scope_and_credit": "The positive target is Dovzhenok’s second item with its opening family condition. The subsequent refutation belongs to Trureturing contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a106db911aa0cd700cef569e4cc7481edf037a5f5d563c018fbb87c3e9e7820b",
+  "repository": "lean4human/L4H-20261209-123428-D9F7-DovzhenokDisconnectedColoredPatterns",
+  "reviewer_operation": "site-review-iWQB6s82Xr5xcKeOdbuVJ-ZlGWhQm2aXnkvVqF1_xN0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening of Problem One sets the minimum order and requests infinitely many pairwise non-isomorphic hosts. Its second item supplies disconnection, the undirected graph type and the minimum edge count. The page two definitions give the common nonempty palette, arbitrary total coloring, inherited subgraphs, color isomorphism and degree. Each of these conditions appears in the manuscript and the accompanying Lean declarations. The target retains the positive existence question that the pinned upstream result later refutes.",
+  "source_digest": "4d7f85bea44795d8f8de035b6428c5c22f6c8c4a74a5d230a64c9a4212b488c2",
+  "target_id": "proposition"
+}

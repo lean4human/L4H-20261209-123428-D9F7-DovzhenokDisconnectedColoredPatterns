@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal C$ be any nonempty palette and let $(F,\\phi)$ be any totally $\\mathcal C$-colored finite simple undirected graph.",
+      "id": "palette-and-domains",
+      "lean_fragment": "∀ (C : Type v), Nonempty C → ∀ (m : ℕ) (F : DovzhenokColoredGraph (Fin m) C),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $|V(F)|\\ge 3$, $F$ is disconnected, and $|E(F)|\\ge 2$.",
+      "id": "pattern-eligibility",
+      "lean_fragment": "3 ≤ m → ¬ F.graph.Connected → 2 ≤ Nat.card F.graph.edgeSet →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A total coloring assigns a color to each vertex and each edge and may be arbitrary. A subgraph consists of a vertex subset and any subset of host edges with both endpoints in that vertex subset.",
+      "id": "total-colors-and-subgraphs",
+      "lean_fragment": "graph := S.coe\n  vertexColor x := G.vertexColor x.val\n  edgeColor := G.edgeColor ∘ Sym2.map Subtype.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A color isomorphism is a graph isomorphism preserving all vertex and edge colors.",
+      "id": "color-isomorphism",
+      "lean_fragment": "∃ e : F.graph ≃g G.graph,\n    (∀ x, G.vertexColor (e x) = F.vertexColor x) ∧\n    (∀ x y, F.graph.Adj x y → G.edgeColor s(e x, e y) = F.edgeColor s(x, y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $d_{G,\\chi}(v;F,\\phi)$ count the subgraphs of $G$ that contain $v$ and, with the inherited coloring, are color-isomorphic to $(F,\\phi)$.",
+      "id": "degree-count",
+      "lean_fragment": "Nat.card {S : G.graph.Subgraph //\n    x ∈ S.verts ∧ dovzhenokColorIsomorphic F (dovzhenokColoredSubgraph G S)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call the host $(F,\\phi)$-irregular if these counts are pairwise distinct over its vertices.",
+      "id": "host-irregularity",
+      "lean_fragment": "(∀ i, Function.Injective (dovzhenokPatternDegree F (G i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist infinitely many such $(F,\\phi)$-irregular hosts, pairwise non-isomorphic as totally colored graphs?",
+      "id": "infinite-distinct-family",
+      "lean_fragment": "∃ (order : ℕ → ℕ) (G : (i : ℕ) → DovzhenokColoredGraph (Fin (order i)) C),\n        (∀ i, Function.Injective (dovzhenokPatternDegree F (G i))) ∧\n        (∀ i j, i ≠ j → ¬ dovzhenokColorIsomorphic (G i) (G j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eade2ba8a91d5319e936bb19c9b042935d1fa6f5",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts actual subgraphs with inherited colors and tests whether those counts distinguish every vertex in each host. It quantifies over every common nonempty palette and requires infinitely many hosts that are pairwise distinct up to color-preserving isomorphism.",
+      "credit": "Tatiana Dovzhenok posed the second item of Problem One in her December 2026 preprint. Trureturing contributors later formalized a refutation using a matching of two edges and two vertex colors.",
+      "motivation": "Dovzhenok established infinite families for totally colored complete graphs and tournaments. Her second subquestion asks whether arbitrary total colorings of disconnected undirected patterns still permit infinite irregular families when the pattern has at least three vertices and two edges.",
+      "statement": "Let $\\mathcal C$ be any nonempty palette and let $(F,\\phi)$ be any totally $\\mathcal C$-colored finite simple undirected graph. Suppose $|V(F)|\\ge 3$, $F$ is disconnected, and $|E(F)|\\ge 2$. For a totally $\\mathcal C$-colored finite simple undirected host $(G,\\chi)$, let $d_{G,\\chi}(v;F,\\phi)$ count the subgraphs of $G$ that contain $v$ and, with the inherited coloring, are color-isomorphic to $(F,\\phi)$. Call the host $(F,\\phi)$-irregular if these counts are pairwise distinct over its vertices.\n\nMust there exist infinitely many such $(F,\\phi)$-irregular hosts, pairwise non-isomorphic as totally colored graphs?",
+      "title": "Totally colored irregular hosts for disconnected patterns (Dovzhenok, Problem 1(2))"
+    },
+    "zh": {
+      "contribution": "形式化在模式与宿主共用非空调色板的前提下，计数继承宿主着色的实际子图。每个宿主的顶点须由这些计数区分，且无穷族中的宿主作为全着色图须两两不同构。",
+      "credit": "Tatiana Dovzhenok 在二〇二六年十二月的预印本中提出问题一第二项。Trureturing 贡献者随后用两条不相交的边和两种顶点颜色形式化否证了该项的全称条件。",
+      "motivation": "Dovzhenok 为全着色完全图和竞赛图证明了存在无穷多个不规则宿主。她在第二项询问，对任何至少有三个顶点和两条边的不连通无向模式及其任意全着色，是否仍有这样的无穷宿主族。",
+      "statement": "设 $\\mathcal C$ 为任意非空调色板，$(F,\\phi)$ 为任意赋有 $\\mathcal C$ 全着色的有限无向简单图。假设 $|V(F)|\\ge 3$，$F$ 不连通且 $|E(F)|\\ge 2$。对赋有 $\\mathcal C$ 全着色的有限无向简单宿主图 $(G,\\chi)$，令 $d_{G,\\chi}(v;F,\\phi)$ 为包含 $v$ 且在继承宿主着色后与 $(F,\\phi)$ 着色同构的子图数。若宿主各顶点的这一计数两两不同，则称其为 $(F,\\phi)$-不规则图。\n\n是否必有无穷多个这样的 $(F,\\phi)$-不规则宿主，作为全着色图两两不同构？",
+      "title": "不连通全着色模式的不规则宿主图（Dovzhenok，问题 1(2)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-123428-D9F7-DovzhenokDisconnectedColoredPatterns",
+  "review_scope": {
+    "boundary_cases": "The order and edge bounds are inclusive, isolated pattern vertices are allowed, and the definitions include empty and singleton hosts. A two-vertex or larger host with no copies cannot be irregular.",
+    "correspondence": {
+      "conclusion": "For each such colored pattern there must be an infinite family of finite totally colored irregular hosts over the same palette, pairwise distinct up to color isomorphism.",
+      "correspondence": "Relabeling finite vertex sets by their orders preserves adjacency, edge counts, colors and subgraph counts. The degree function is injective precisely when Dovzhenok’s distinct-vertex inequality holds.",
+      "definitions": "Section One defines arbitrary total coloring, inherited colors on possibly non-induced subgraphs, color-preserving isomorphism and pattern degree as the number of actual copies containing a vertex.",
+      "hypotheses": "The palette is nonempty. The pattern is finite, simple, undirected, disconnected and totally colored, with at least three vertices and at least two edges.",
+      "reviewer": "site-review-iWQB6s82Xr5xcKeOdbuVJ-ZlGWhQm2aXnkvVqF1_xN0",
+      "scope": "The target is the proposed sufficient condition in the second item. The characterization, connected undirected case, weakly connected oriented case, and the other variants have their own scopes in the same source.",
+      "source_statement": "Section Four, page eight of Tatiana Dovzhenok’s fixed preprint asks independently in the second item of Problem One whether every eligible disconnected undirected pattern has the infinite family described in the opening sentence."
+    },
+    "dependencies": "The target uses Mathlib simple graphs, connectivity and subgraphs, together with the local definitions of total coloring, color isomorphism and the subgraph count.",
+    "domains": "The palette may be any inhabited type. Patterns and hosts have finite vertex sets, simple undirected edges, and arbitrary colors on vertices and edges.",
+    "nonvacuity": "The archived two-edge colored matching meets all three pattern conditions. Infinitely many distinct classes cannot be witnessed by a finite collection of small hosts.",
+    "preparer": "site-publication-eade2ba8a91d5319e936bb19c9b042935d1fa6f5",
+    "reviewer": "site-review-iWQB6s82Xr5xcKeOdbuVJ-ZlGWhQm2aXnkvVqF1_xN0",
+    "source_sha256": "4d7f85bea44795d8f8de035b6428c5c22f6c8c4a74a5d230a64c9a4212b488c2",
+    "target_digest": "f7bbe209e0bf0fc7820b1c6799bb856b163440a0b734e6f211c6314567060fbd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tatiana Dovzhenok"
+    ],
+    "locator": "Section Four, page eight, Problem One, second item. The pattern is disconnected and undirected and has at least two edges. The opening sentence specifies the minimum order and the infinite family.",
+    "path": "README.md",
+    "prior_credit": "Tatiana Dovzhenok posed the question in the second item of Problem One. Trureturing contributors formalized a refutation of the universal sufficient condition using a totally colored matching of two edges.",
+    "revision": "eade2ba8a91d5319e936bb19c9b042935d1fa6f5",
+    "sha256": "4d7f85bea44795d8f8de035b6428c5c22f6c8c4a74a5d230a64c9a4212b488c2"
+  },
+  "source_digest": "4d7f85bea44795d8f8de035b6428c5c22f6c8c4a74a5d230a64c9a4212b488c2",
+  "sources": {
+    "README.md": {
+      "sha256": "4d7f85bea44795d8f8de035b6428c5c22f6c8c4a74a5d230a64c9a4212b488c2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Combinatorics.SimpleGraph.Subgraph\n\nuniverse u v w\n\n/-- Only the values of `edgeColor` on graph edges enter the definitions below. -/\nstructure DovzhenokColoredGraph (V : Type u) (C : Type v) where\n  graph : SimpleGraph V\n  vertexColor : V → C\n  edgeColor : Sym2 V → C\n\ndef dovzhenokColorIsomorphic {V : Type u} {W : Type w} {C : Type v}\n    (F : DovzhenokColoredGraph V C) (G : DovzhenokColoredGraph W C) : Prop :=\n  ∃ e : F.graph ≃g G.graph,\n    (∀ x, G.vertexColor (e x) = F.vertexColor x) ∧\n    (∀ x y, F.graph.Adj x y → G.edgeColor s(e x, e y) = F.edgeColor s(x, y))\n\ndef dovzhenokColoredSubgraph {V : Type u} {C : Type v}\n    (G : DovzhenokColoredGraph V C) (S : G.graph.Subgraph) :\n    DovzhenokColoredGraph S.verts C where\n  graph := S.coe\n  vertexColor x := G.vertexColor x.val\n  edgeColor := G.edgeColor ∘ Sym2.map Subtype.val\n\n/-- The degree counts subgraphs containing `x`, with colors inherited from `G`. -/\nnoncomputable def dovzhenokPatternDegree {C : Type v} {m n : ℕ}\n    (F : DovzhenokColoredGraph (Fin m) C) (G : DovzhenokColoredGraph (Fin n) C)\n    (x : Fin n) : ℕ :=\n  Nat.card {S : G.graph.Subgraph //\n    x ∈ S.verts ∧ dovzhenokColorIsomorphic F (dovzhenokColoredSubgraph G S)}\n\n/-- Dovzhenok, Problem 1(2), the proposed sufficient condition for disconnected patterns. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (C : Type v), Nonempty C → ∀ (m : ℕ) (F : DovzhenokColoredGraph (Fin m) C),\n    3 ≤ m → ¬ F.graph.Connected → 2 ≤ Nat.card F.graph.edgeSet →\n      ∃ (order : ℕ → ℕ) (G : (i : ℕ) → DovzhenokColoredGraph (Fin (order i)) C),\n        (∀ i, Function.Injective (dovzhenokPatternDegree F (G i))) ∧\n        (∀ i j, i ≠ j → ¬ dovzhenokColorIsomorphic (G i) (G j))\n",
+    "state": "preparing",
+    "target_digest": "f7bbe209e0bf0fc7820b1c6799bb856b163440a0b734e6f211c6314567060fbd"
+  },
+  "target_id": "proposition"
+}
