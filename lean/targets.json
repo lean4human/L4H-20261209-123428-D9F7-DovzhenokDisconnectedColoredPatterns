@@ -28,11 +28,11 @@
         "authors": [
           "Tatiana Dovzhenok"
         ],
-        "locator": "§4, p. 8, Problem 1(2), “F is a disconnected undirected graph with |E(F)| ≥ 2”. The opening sentence of Problem 1 gives the order bound and the infinite-family condition.",
+        "locator": "Section Four, page eight, Problem One, second item. The pattern is disconnected and undirected and has at least two edges. The opening sentence specifies the minimum order and the infinite family.",
         "path": "README.md",
-        "prior_credit": "Tatiana Dovzhenok posed the question in Problem 1(2). The TrureTuring archive records a refutation of the universal sufficient condition using a totally colored matching of two edges.",
-        "revision": "69b2274e4e664762ae66599bef51d1f4e33a29d8",
-        "sha256": "029861b11f223a9b445118b698a3d7f4a25e55ee280fa8429d6723cabce8e625"
+        "prior_credit": "Tatiana Dovzhenok posed the question in the second item of Problem One. Trureturing contributors formalized a refutation of the universal sufficient condition using a totally colored matching of two edges.",
+        "revision": "eade2ba8a91d5319e936bb19c9b042935d1fa6f5",
+        "sha256": "4d7f85bea44795d8f8de035b6428c5c22f6c8c4a74a5d230a64c9a4212b488c2"
       },
       "state": "preparing",
       "target_digest": "f7bbe209e0bf0fc7820b1c6799bb856b163440a0b734e6f211c6314567060fbd"
