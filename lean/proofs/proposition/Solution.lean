@@ -67,5 +67,5 @@ lemma transferDov (h : wishpool_target_prop.{v}) : claim := by
     exact sep i j ne ⟨f,fun x => congrArg ULift.up (a x),
       fun x y hxy => congrArg ULift.up (b x y hxy)⟩
 
-theorem wishpool_disproof : ¬ wishpool_target_prop.{v} :=
+theorem wishpool_disproof : ¬ wishpool_target_prop :=
   fun h => D5.S3.Combinatorics.Graph.Coloring.DovzhenokDisconnectedRefutation.result (transferDov h)
